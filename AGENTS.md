@@ -46,6 +46,13 @@ first analysis), `design.md`, `breakdown.md` (epic to child issues, with
 dependencies and critical path), and `todo.md`. If work needs such a document,
 it also needs an issue.
 
+The issuectl DAG is this repository's schedule. Session narratives (handoffs,
+round history, open decisions) are kept outside this public repository, so
+there is no root `TODO.md` to read or update; a narrative committed here would
+publish private context and drift from the DAG. When the DAG is empty, a new
+round starts from fresh user direction or intake rather than from work invented
+to fill it.
+
 ## Validation
 
 There is no push or pull-request CI, and this is a maintainer decision rather
