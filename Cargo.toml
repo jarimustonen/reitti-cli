@@ -9,7 +9,6 @@ edition = "2021"
 license = "MIT"
 rust-version = "1.88"
 repository = "https://github.com/jarimustonen/reitti-cli"
-homepage = "https://github.com/jarimustonen/reitti-cli"
 description = "Agent-first command-line journey planner for the HSL service area"
 
 [workspace.dependencies]
