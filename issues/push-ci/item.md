@@ -2,9 +2,10 @@
 created: 2026-12-01
 updated: 2026-12-01
 type: chore
-status: open
+status: done
 priority: normal
 lane: unlaned
+closed: 2026-12-01
 ---
 
 # Add push and pull-request CI on hosted Linux runners
@@ -27,3 +28,9 @@ machine.
 - No secrets are needed; the Digitransit key is never referenced.
 - AGENTS.md "Validation" describes the new arrangement and why the macOS runner stays release-only.
 - The first run on `main` is green.
+
+## Resolution
+
+### 2026-12-01T07:05:36Z · @issuectl
+
+Added .github/workflows/ci.yml: two ubuntu-latest jobs run fmt, clippy -D warnings, cargo test --locked, the offline fixture probe, and issuectl doctor (pinned, checksummed v0.23.1 release binary). Actions pinned by SHA, no secrets, no self-hosted label. Validated with actionlint 1.7.12 and by running every workflow command locally. AGENTS.md Validation and docs updated. Reopen if the first hosted run on main is not green.

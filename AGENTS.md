@@ -55,13 +55,19 @@ to fill it.
 
 ## Validation
 
-There is no push or pull-request CI, and this is a maintainer decision rather
-than a gap. The one GitHub workflow is the tag-triggered cargo-dist release
-build, and its macOS job runs on the maintainer's self-hosted machine, which is
-reserved for trusted release builds. Readiness audits will report the missing
-CI; the answer is to explain the arrangement, not to regenerate a workflow.
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request,
+on GitHub-hosted Linux runners only. It runs all five checks listed below, needs
+no secrets, and never references the Digitransit key, because provider tests use
+recorded fixtures. The release workflow's macOS job runs on the maintainer's
+self-hosted machine, which is reserved for trusted tag-triggered release
+builds, so a pull request must never reach it: do not add a self-hosted or
+macOS job to CI.
+The workflow installs a pinned, checksummed `issuectl` release for the doctor
+step; when the repository's issues need a newer issuectl, bump the version and
+checksum there together.
 
-The checks that CI would have run are these, run locally before merging:
+CI does not replace the local gate. Run the same checks locally before merging,
+since CI reports only after the push:
 
 ```sh
 cargo fmt --all --check

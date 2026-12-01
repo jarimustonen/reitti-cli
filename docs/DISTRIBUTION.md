@@ -18,7 +18,7 @@ The repository pins cargo-dist 0.34.0. Its release plan creates:
 
 ### Platform guarantee
 
-The channel publishes prebuilt binaries for macOS arm64 and static musl Linux on arm64 and x86_64. There is no prebuilt or support guarantee outside those three declared targets. The macOS archive is built on the maintainer-selected self-hosted macOS ARM64 runner. That trusted runner is reserved for tag-triggered release builds. Ordinary push and pull-request CI is intentionally absent.
+The channel publishes prebuilt binaries for macOS arm64 and static musl Linux on arm64 and x86_64. There is no prebuilt or support guarantee outside those three declared targets. The macOS archive is built on the maintainer-selected self-hosted macOS ARM64 runner. That trusted runner is reserved for tag-triggered release builds; ordinary push and pull-request CI runs only on GitHub-hosted Linux runners.
 
 ### Build identity and private-path removal
 
@@ -72,4 +72,4 @@ Substitute the matching Linux archive when appropriate. Check that the verified 
 
 ## Release boundary
 
-The maintainer authorized public visibility and the first v1.0.0 publication. On 2026-09-14 the maintainer granted standing authorization for an agent to decide and execute future releases after an explicit stint and terminal handoff when the reservation-aware issue DAG is completely empty. This autonomy is still gated by a clean pushed `main`, every repository and release-time check, SemVer and changelog preparation, bounded live smoke tests, and verification of the actual publication jobs and assets. A non-empty or unverifiable DAG, failed gate, unresolved decision, or ambiguous publication state blocks release. Ordinary push and pull-request CI is intentionally absent by maintainer decision and must not be regenerated merely to satisfy an audit. The generated tag-triggered cargo-dist workflow remains the release path; local checks are not a substitute for a successful release run.
+The maintainer authorized public visibility and the first v1.0.0 publication. On 2026-09-14 the maintainer granted standing authorization for an agent to decide and execute future releases after an explicit stint and terminal handoff when the reservation-aware issue DAG is completely empty. This autonomy is still gated by a clean pushed `main`, every repository and release-time check, SemVer and changelog preparation, bounded live smoke tests, and verification of the actual publication jobs and assets. A non-empty or unverifiable DAG, failed gate, unresolved decision, or ambiguous publication state blocks release. Ordinary push and pull-request CI runs on GitHub-hosted Linux runners and never on the self-hosted release runner. The generated tag-triggered cargo-dist workflow remains the release path; local checks are not a substitute for a successful release run.
