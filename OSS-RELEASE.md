@@ -20,7 +20,10 @@ distribution:
 versioning: semver
 changelog: {mode: curated, source: issuectl-trailers}
 conventional_commits: false
-release: {model: gated, layout: single}
+release:
+  model: gated
+  layout: single
+  bump_hook: "sh scripts/sync-skill-version.sh"
 contribution_provenance: none
 provenance_level: keyless
 dependency_bot: none
@@ -41,13 +44,14 @@ docs_site: none
 - **Changelog: curated from issuectl trailers** — maintainers select user-facing entries from the repository's issue-linked commits.
 - **Provenance: keyless** — the public v1.0.0 release produced verified GitHub artifact attestations for all three binary archives. Checksums and the binary's exact source commit remain required evidence for every release.
 - **License: MIT** — the workspace manifest declares MIT, matching the planned public license in `README.md`.
-- **Documentation and health signals** — no separate docs site is planned, and only the license badge is enabled. Ordinary push and pull-request CI is intentionally absent by maintainer decision; dependency automation is also undeclared.
+- **Documentation and health signals** — no separate docs site is planned, and only the license badge is enabled. Push and pull-request CI runs the local merge gates on GitHub-hosted Linux runners only, never on the self-hosted release runner; dependency automation is undeclared.
 
 ## Release notes
 
 - Repository visibility remains the maintainer's decision. This contract does not change GitHub settings.
 - The maintainer authorized the first v1.0.0 publication after final README and packaging checks. On 2026-09-14 the maintainer additionally authorized autonomous release decisions after an explicit stint and handoff whenever the reservation-aware issue DAG is completely empty; no separate per-release confirmation is then required.
 - A v1.0 cut requires the generated cargo-dist configuration and tag-triggered release workflow, final release notes, clean-machine installation, three-platform artifact smoke tests, authenticated provider acceptance, and inspection of the actual release-workflow result.
-- Do not regenerate ordinary push or pull-request CI merely to satisfy a release-readiness audit. The required merge gates and secret scan run locally; the generated cargo-dist release workflow remains.
+- Push and pull-request CI (`.github/workflows/ci.yml`) does not replace the local merge gates and secret scan, which still run before a merge and a release; the generated cargo-dist release workflow remains the release path.
+- **Bump hook** — `crates/reitti-cli/build.rs` refuses to build when the bundled skill's `cli_version` differs from the package version. `release.bump_hook` runs `scripts/sync-skill-version.sh` in the bump phase to copy the new version into `crates/reitti-cli/skills/reitti/SKILL.md`; the tests read the version from Cargo, so nothing else needs a hand edit.
 - GitHub Release assets and pushed tags are durable release actions; review the release plan before cutting them.
 - Transit and map data keep their upstream licenses and attribution requirements; the MIT license covers this repository's software, not third-party data.
