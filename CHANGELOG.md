@@ -7,12 +7,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 <!-- oss-changelog:unreleased-start -->
 ## [Unreleased]
 
+### Added
+
+### Changed
+
+### Fixed
+<!-- oss-changelog:unreleased-end -->
+
+## [1.1.1] - 2026-12-04
+
 ### Changed
 
 - Rewrote the bundled `reitti` agent skill so agents work from an understanding of the tool and its data rather than a fixed sequence of steps, and checked its claims against the current CLI.
 - Dropped the `homepage` field from the crate metadata; it only repeated the repository URL.
 - Release archives and installers are now built with cargo-dist 0.34.0.
-<!-- oss-changelog:unreleased-end -->
 
 ## [1.1.0] - 2026-09-23
 
